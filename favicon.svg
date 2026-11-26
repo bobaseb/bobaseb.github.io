@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #224b8d; }
+    text { fill: #ffffff; font-family: Georgia, serif; font-weight: 700; font-size: 30px; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1a2638; }
+      text { fill: #8bb4f0; }
+    }
+  </style>
+  <rect width="64" height="64" rx="12" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle">SB</text>
+</svg>

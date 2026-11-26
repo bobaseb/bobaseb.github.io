@@ -1,74 +1,127 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
-  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
-<title>Sebastian Bobadilla-Suarez</title>
-<!-- MathJax -->
-<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-	  TeX: { equationNumbers: { autoNumber: "AMS" } }
-});
-</script>
-<!-- End MathJax -->
+  <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="jemdoc.css" type="text/css" />
+  <title>Sebastian Bobadilla-Suarez</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
 </head>
+
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tr valign="top">
-<td id="layout-menu">
-<div class="menu-category">Sebastian Bobadilla-Suarez</div>
-<div class="menu-item"><a href="index.html" class="current">Home</a></div>
-<div class="menu-item"><a href="BobadillaSuarezCV.pdf">CV</a></div>
-<div class="menu-category">Online</div>
-<div class="menu-item"><a href="https://twitter.com/seb_bobadilla">Twitter</a></div>
-<div class="menu-item"><a href="https://bsky.app/profile/bobaseb.bsky.social">Bluesky</a></div>
-<div class="menu-item"><a href="https://scholar.google.co.uk/citations?view_op=list_works&hl=en&user=4OoF_QcAAAAJ">Google&nbsp;Scholar</a></div>
-<div class="menu-item"><a href="https://www.linkedin.com/in/sebastian-bobadilla-suarez/">LinkedIn</a></div>
-<div class="menu-item"><a href="https://www.researchgate.net/profile/Sebastian_Bobadilla-Suarez">ResearchGate</a></div>
-<div class="menu-item"><a href="https://osf.io/7e9qm/#!">OSF</a></div>
-<div class="menu-item"><a href="http://orcid.org/0000-0002-5951-0772">ORCID</a></div>
-<div class="menu-item"><a href="https://publons.com/researcher/1590619/sebastian-bobadilla-suarez/">Publons</a></div>
-<div class="menu-item"><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2511460">SSRN</a></div>
-<div class="menu-item"><a href="https://ucl.academia.edu/SebastianBobadillaSuarez">Academia</a></div>
-<div class="menu-item"><a href="https://github.com/bobaseb">Github</a></div>
-<div class="menu-item"><a href="other.html">Other</a></div>
-</td>
-<td id="layout-content">
-<div id="toptitle">
-<h1>Sebastian Bobadilla-Suarez</h1>
-</div>
+  <table summary="Table for page layout." id="tlayout">
+    <tr valign="top">
+      <td id="layout-menu">
+        <div class="menu-inner">
+          <div class="menu-category">Sebastian Bobadilla-Suarez</div>
+          <div class="menu-item"><a href="index.html">Home</a></div>
+          <div class="menu-item"><a href="BobadillaSuarezCV.pdf">CV</a></div>
+          <div class="menu-category">Online</div>
+          <div class="menu-item"><a href="https://twitter.com/seb_bobadilla">Twitter</a></div>
+          <div class="menu-item"><a href="https://bsky.app/profile/bobaseb.bsky.social">Bluesky</a></div>
+          <div class="menu-item"><a
+              href="https://scholar.google.co.uk/citations?view_op=list_works&amp;hl=en&amp;user=4OoF_QcAAAAJ">Google&nbsp;Scholar</a>
+          </div>
+          <div class="menu-item"><a href="https://www.linkedin.com/in/sebastian-bobadilla-suarez/">LinkedIn</a></div>
+          <div class="menu-item"><a
+              href="https://www.researchgate.net/profile/Sebastian_Bobadilla-Suarez">ResearchGate</a></div>
+          <div class="menu-item"><a href="https://osf.io/7e9qm/#!">OSF</a></div>
+          <div class="menu-item"><a href="http://orcid.org/0000-0002-5951-0772">ORCID</a></div>
+          <div class="menu-item"><a href="https://publons.com/researcher/1590619/sebastian-bobadilla-suarez/">Publons</a>
+          </div>
+          <div class="menu-item"><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2511460">SSRN</a></div>
+          <div class="menu-item"><a href="https://ucl.academia.edu/SebastianBobadillaSuarez">Academia</a></div>
+          <div class="menu-item"><a href="https://rxivist.org/authors/295780">Rxivist</a></div>
+          <div class="menu-item"><a
+              href="https://www.semanticscholar.org/author/Sebastian-Bobadilla-Suarez/1454106977">Semantic Scholar</a>
+          </div>
+          <div class="menu-item"><a href="https://github.com/bobaseb">Github</a></div>
+          <div class="menu-item"><a href="other.html" class="current">Other</a></div>
+          <div class="theme-toggle-wrap">
+            <button id="theme-toggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+          </div>
+        </div>
+      </td>
+      <td id="layout-content">
+        <div id="toptitle">
+          <h1>Sebastian Bobadilla-Suarez</h1>
+        </div>
 
+        <h2>Other Publications</h2>
+        <ul>
+          <li>
+            <p><a href="http://discovery.ucl.ac.uk/10040851/" target="_blank" rel="noopener noreferrer">PhD Thesis</a></p>
+          </li>
+          <li>
+            <p><a href="https://discovery.ucl.ac.uk/id/eprint/10093052/" target="_blank" rel="noopener noreferrer">MSc Dissertation</a></p>
+          </li>
+          <li>
+            <p><a href="https://mediateca.inah.gob.mx/repositorio/islandora/object/tesis:651" target="_blank" rel="noopener noreferrer">BA Dissertation (in Spanish)</a></p>
+          </li>
+        </ul>
 
-<h2>Other Publications</h2>
-<ul>
-<li><p><a href="http://discovery.ucl.ac.uk/10040851/" target=&ldquo;blank&rdquo;>PhD Thesis</a></p>
-</li>
-<li><p><a href="https://discovery.ucl.ac.uk/id/eprint/10093052/" target=&ldquo;blank&rdquo;>MSc Dissertation</a></p>
-</li>
-<li><p><a href="https://mediateca.inah.gob.mx/repositorio/islandora/object/tesis:651" target=&ldquo;blank&rdquo;>BA Dissertation (in Spanish)</a></p>
-</li>
-</ul>
+        <h3>Some fieldwork writings from my BA in Social Anthropology</h3>
+        <ul>
+          <li>
+            <p><a href="etnografia_muerte.pdf" target="_blank" rel="noopener noreferrer">Holy Death anecdote in Mexico City</a></p>
+          </li>
+          <li>
+            <p><a href="etnografiaSJT.pdf" target="_blank" rel="noopener noreferrer">Saint Judas Tadeo anecdote in Mexico City</a></p>
+          </li>
+        </ul>
 
-<h3>Some fieldwork writings from my BA in Social Anthropology</h3>
-<ul>
-<li><p><a href="etnografia_muerte.pdf" target=&ldquo;blank&rdquo;>Holy Death anecdote in Mexico City</a></p>
-</li>
-<li><p><a href="etnografiaSJT.pdf" target=&ldquo;blank&rdquo;>Saint Judas Tadeo anecdote in Mexico City</a></p>
-</li>
+        <div id="footer">
+          <div id="footer-text">
+            Original page template generated 2018-01-17 17:49:50 GMT, by <a
+              href="https://github.com/wsshin/jemdoc_mathjax" target="_blank" rel="noopener noreferrer">jemdoc+MathJax</a>.
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
-</ul>
+      function currentTheme() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') return explicit;
+        return mq && mq.matches ? 'dark' : 'light';
+      }
 
-<div id="footer">
-<div id="footer-text">
-Original page template generated 2018-01-17 17:49:50 GMT, by <a href="https://github.com/wsshin/jemdoc_mathjax" target="blank">jemdoc+MathJax</a>.
-</div>
-</div>
-</td>
-</tr>
-</table>
+      function updateLabel() {
+        var isDark = currentTheme() === 'dark';
+        btn.textContent = isDark ? '☀ Light mode' : '☾ Dark mode';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        updateLabel();
+      });
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', updateLabel);
+      }
+      updateLabel();
+    })();
+  </script>
 </body>
+
 </html>

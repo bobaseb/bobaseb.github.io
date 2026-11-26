@@ -1,55 +1,154 @@
-/* Default css file for jemdoc. */
+/* Stylesheet for jemdoc-based personal site with responsive layout and dark mode. */
+
+:root {
+	--bg: #ffffff;
+	--bg-sidebar: #f6f6f6;
+	--bg-sidebar-cell: #f4f4f4;
+	--text: #222222;
+	--text-muted: #6e7681;
+	--link: #224b8d;
+	--link-hover-border: #888888;
+	--menu-link: #527bbd;
+	--menu-current: #022b6d;
+	--heading: #527bbd;
+	--border: #dddddd;
+	--border-heading: #aaaaaa;
+	--border-category: #808080;
+	--border-footer: #c0c0c0;
+	--footer-text: #8a8a8a;
+	--footer-link: #5e7e90;
+	--tt-bg: #ffffdd;
+	--info-bg: #ffffee;
+	--code-bg: #f6f6f6;
+	--block-title: #cd7b62;
+	--block-border: #c0c0c0;
+	--toggle-bg: #ffffff;
+	--toggle-hover: #eaeef5;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #121417;
+		--bg-sidebar: #1a1d22;
+		--bg-sidebar-cell: #1a1d22;
+		--text: #e4e7ec;
+		--text-muted: #9aa3b2;
+		--link: #7da8e8;
+		--link-hover-border: #9abcf0;
+		--menu-link: #8bb4f0;
+		--menu-current: #c5dcff;
+		--heading: #8bb4f0;
+		--border: #2c313a;
+		--border-heading: #363c47;
+		--border-category: #464e5c;
+		--border-footer: #2e343e;
+		--footer-text: #8b949e;
+		--footer-link: #7da8e8;
+		--tt-bg: #262930;
+		--info-bg: #1d2128;
+		--code-bg: #1a1d22;
+		--block-title: #e0967f;
+		--block-border: #3a404c;
+		--toggle-bg: #232730;
+		--toggle-hover: #2d3340;
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme="dark"] {
+	--bg: #121417;
+	--bg-sidebar: #1a1d22;
+	--bg-sidebar-cell: #1a1d22;
+	--text: #e4e7ec;
+	--text-muted: #9aa3b2;
+	--link: #7da8e8;
+	--link-hover-border: #9abcf0;
+	--menu-link: #8bb4f0;
+	--menu-current: #c5dcff;
+	--heading: #8bb4f0;
+	--border: #2c313a;
+	--border-heading: #363c47;
+	--border-category: #464e5c;
+	--border-footer: #2e343e;
+	--footer-text: #8b949e;
+	--footer-link: #7da8e8;
+	--tt-bg: #262930;
+	--info-bg: #1d2128;
+	--code-bg: #1a1d22;
+	--block-title: #e0967f;
+	--block-border: #3a404c;
+	--toggle-bg: #232730;
+	--toggle-hover: #2d3340;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
 
 table#tlayout {
 	border: none;
 	border-collapse: separate;
-	background: white;
+	border-spacing: 0;
+	background: var(--bg);
+	max-width: 1040px;
+	width: 100%;
+	margin: 0 auto;
 }
 
 body {
-	background: white;
+	background: var(--bg);
+	color: var(--text);
 	font-family: Georgia, serif;
-	padding-bottom: 8px;
+	font-size: 16px;
+	line-height: 1.55;
+	padding-bottom: 16px;
 	margin: 0;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #layout-menu {
-	background: #f6f6f6;
-	border: 1px solid #dddddd;
-	padding-top: 0.5em;
-	padding-left: 8px;
-	padding-right: 8px;
-	font-size: 1.0em;
-	width: auto;
+	background: var(--bg-sidebar);
+	border: 1px solid var(--border);
+	border-top: none;
+	padding: 0.75em 14px 1em 14px;
+	font-size: 0.96em;
+	width: 215px;
 	white-space: nowrap;
 	text-align: left;
 	vertical-align: top;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-inner {
+	position: sticky;
+	top: 1em;
 }
 
 #layout-menu td {
-	background: #f4f4f4;
+	background: var(--bg-sidebar-cell);
 	vertical-align: top;
 }
 
 #layout-content {
-	padding-top: 0.0em;
-	padding-left: 1.0em;
-	padding-right: 1.0em;
+	padding: 0.2em 1.5em 1em 1.75em;
 	border: none;
-	background: white;
+	background: var(--bg);
 	text-align: left;
 	vertical-align: top;
-	min-width: 800px;
-	width: 800px;
+	max-width: 825px;
+	width: 100%;
+	transition: background-color 0.2s ease;
 }
 
 #layout-menu a {
-	line-height: 1.5em;
+	line-height: 1.65em;
 	margin-left: 0.5em;
 }
 
 tt {
-	background: #ffffdd;
+	background: var(--tt-bg);
 }
 
 pre, tt {
@@ -58,32 +157,46 @@ pre, tt {
 }
 
 a, a > tt {
-	color: #224b8d;
+	color: var(--link);
 	text-decoration: none;
+	transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 a:hover {
-	border-bottom: 1px gray dotted;
+	border-bottom: 1px var(--link-hover-border) dotted;
 }
 
 #layout-menu a.current:link, #layout-menu a.current:visited {
-	color: #022b6d;
-	border-bottom: 1px gray solid;
+	color: var(--menu-current);
+	border-bottom: 1px var(--border-category) solid;
+	font-weight: bold;
 }
+
 #layout-menu a:link, #layout-menu a:visited, #layout-menu a:hover {
-	color: #527bbd;
-	text-decoration: none;
-}
-#layout-menu a:hover {
+	color: var(--menu-link);
 	text-decoration: none;
 }
 
+#layout-menu a.current:link, #layout-menu a.current:visited, #layout-menu a.current:hover {
+	color: var(--menu-current);
+}
+
+#layout-menu a:hover {
+	text-decoration: none;
+	border-bottom: 1px var(--link-hover-border) dotted;
+}
+
 div.menu-category {
-	border-bottom: 1px solid gray;
-	margin-top: 0.8em;
+	border-bottom: 1px solid var(--border-category);
+	margin-top: 0.9em;
+	margin-bottom: 0.25em;
 	padding-top: 0.2em;
-	padding-bottom: 0.1em;
+	padding-bottom: 0.15em;
 	font-weight: bold;
+}
+
+div.menu-category:first-child {
+	margin-top: 0.2em;
 }
 
 div.menu-item {
@@ -91,10 +204,35 @@ div.menu-item {
 	text-indent: -16px;
 }
 
+.theme-toggle-wrap {
+	margin-top: 1.1em;
+	padding-top: 0.7em;
+	border-top: 1px solid var(--border);
+}
+
+#theme-toggle {
+	font-family: Georgia, serif;
+	font-size: 0.85em;
+	color: var(--text);
+	background: var(--toggle-bg);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	padding: 0.3em 0.65em;
+	cursor: pointer;
+	width: 100%;
+	text-align: left;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#theme-toggle:hover {
+	background: var(--toggle-hover);
+	border-color: var(--border-heading);
+}
+
 div#toptitle {
-	padding-bottom: 0.2em;
-	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
+	padding-bottom: 0.25em;
+	margin-bottom: 1.4em;
+	border-bottom: 3px double var(--border-category);
 }
 
 /* Reduce space if we begin the page with a title. */
@@ -117,15 +255,14 @@ strong {
 	font-weight: bold;
 }
 
-
 h1, h2, h3 {
-	color: #527bbd;
-	margin-top: 0.7em;
-	margin-bottom: 0.3em;
+	color: var(--heading);
+	margin-top: 0.9em;
+	margin-bottom: 0.45em;
 	padding-bottom: 0.2em;
-	line-height: 1.0;
-	padding-top: 0.5em;
-	border-bottom: 1px solid #aaaaaa;
+	line-height: 1.2;
+	padding-top: 0.4em;
+	border-bottom: 1px solid var(--border-heading);
 }
 
 h1 {
@@ -134,7 +271,7 @@ h1 {
 
 h2 {
 	padding-top: 0.8em;
-	font-size: 125%;
+	font-size: 130%;
 }
 
 h2 + h3 {
@@ -144,13 +281,15 @@ h2 + h3 {
 h3 {
 	font-size: 110%;
 	border-bottom: none;
+	margin-top: 1.1em;
+	margin-bottom: 0.35em;
 }
 
 p {
 	margin-top: 0.0em;
-	margin-bottom: 0.8em;
+	margin-bottom: 0.85em;
 	padding: 0;
-	line-height: 1.3;
+	line-height: 1.55;
 }
 
 pre {
@@ -160,14 +299,14 @@ pre {
 
 div#footer {
 	font-size: small;
-	border-top: 1px solid #c0c0c0;
-	padding-top: 0.1em;
-	margin-top: 4.0em;
-	color: #c0c0c0;
+	border-top: 1px solid var(--border-footer);
+	padding-top: 0.4em;
+	margin-top: 3.5em;
+	color: var(--footer-text);
 }
 
 div#footer a {
-	color: #80a0b0;
+	color: var(--footer-link);
 }
 
 div#footer-text {
@@ -178,7 +317,8 @@ div#footer-text {
 ul, ol, dl {
 	margin-top: 0.2em;
 	padding-top: 0;
-	margin-bottom: 0.8em;
+	margin-bottom: 0.9em;
+	padding-left: 1.4em;
 }
 
 dt {
@@ -191,7 +331,7 @@ dl {
 }
 
 dd {
-	color: #222222;
+	color: var(--text);
 }
 
 dd > *:first-child {
@@ -204,11 +344,11 @@ ul {
 }
 
 p + ul, p + ol {
-	margin-top: -0.5em;
+	margin-top: -0.4em;
 }
 
 li ul, li ol {
-	margin-top: -0.3em;
+	margin-top: -0.2em;
 }
 
 ol {
@@ -216,10 +356,23 @@ ol {
 	list-style-type: decimal;
 }
 
+li {
+	margin-bottom: 0.65em;
+}
+
 li p, dd p {
 	margin-bottom: 0.3em;
 }
 
+.pub-list > li {
+	margin-bottom: 0.95em;
+}
+
+.pub-preprint {
+	display: inline-block;
+	margin-top: 0.2em;
+	font-size: 0.95em;
+}
 
 ol ol {
 	list-style-type: lower-alpha;
@@ -241,18 +394,18 @@ div.codeblock, div.infoblock {
 
 div.blocktitle {
 	font-weight: bold;
-	color: #cd7b62;
+	color: var(--block-title);
 	margin-top: 1.2em;
 	margin-bottom: 0.1em;
 }
 
 div.blockcontent {
-	border: 1px solid silver;
+	border: 1px solid var(--block-border);
 	padding: 0.3em 0.5em;
 }
 
 div.infoblock > div.blockcontent {
-	background: #ffffee;
+	background: var(--info-bg);
 }
 
 div.blockcontent p + ul, div.blockcontent p + ol {
@@ -272,7 +425,7 @@ div.infoblock p + p {
 }
 
 div.codeblock > div.blockcontent {
-	background: #f6f6f6;
+	background: var(--code-bg);
 }
 
 span.pycommand {
@@ -295,14 +448,13 @@ span.error {
 	color: #aa0000;
 }
 span.comment, span.comment > *, span.string, span.string > * {
-	color: #606060;
+	color: var(--text-muted);
 }
 
 @media print {
 	#layout-menu {
 		display: none;
 	}
-
 }
 
 #fwtitle {
@@ -341,7 +493,7 @@ img.eqwl {
 }
 
 table {
-	border: 2px solid black;
+	border: 2px solid var(--border-category);
 	border-collapse: collapse;
 }
 
@@ -350,7 +502,7 @@ td {
 	padding-left: 0.5em;
 	padding-right: 0.5em;
 	text-align: center;
-	border: 1px solid gray;
+	border: 1px solid var(--border);
 }
 
 table + table {
@@ -359,7 +511,7 @@ table + table {
 
 tr.heading {
 	font-weight: bold;
-	border-bottom: 2px solid black;
+	border-bottom: 2px solid var(--border-category);
 }
 
 img {
@@ -369,4 +521,86 @@ img {
 table.imgtable, table.imgtable td {
 	border: none;
 	text-align: left;
+	vertical-align: middle;
+}
+
+table.imgtable td:first-child {
+	padding-left: 0;
+	padding-right: 1.25em;
+}
+
+.profile-photo {
+	border-radius: 6px;
+	object-fit: cover;
+	object-position: center top;
+	display: block;
+}
+
+@media (max-width: 760px) {
+	table#tlayout,
+	table#tlayout > tbody,
+	table#tlayout > tbody > tr,
+	#layout-menu,
+	#layout-content {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	#layout-menu {
+		border-left: none;
+		border-right: none;
+		white-space: normal;
+		padding: 0.75em 1em;
+	}
+
+	.menu-inner {
+		position: static;
+	}
+
+	div.menu-item {
+		display: inline-block;
+		padding-left: 0;
+		text-indent: 0;
+		margin-right: 0.9em;
+	}
+
+	#layout-menu a {
+		margin-left: 0;
+	}
+
+	.theme-toggle-wrap {
+		margin-top: 0.75em;
+		padding-top: 0.6em;
+	}
+
+	#theme-toggle {
+		width: auto;
+	}
+
+	#layout-content {
+		padding: 0.75em 1.1em 1.5em 1.1em;
+	}
+}
+
+@media (max-width: 520px) {
+	table.imgtable,
+	table.imgtable tbody,
+	table.imgtable tr,
+	table.imgtable td {
+		display: block;
+		width: 100%;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	table.imgtable td:first-child {
+		padding-right: 0;
+		margin-bottom: 0.75em;
+	}
+
+	.profile-photo {
+		width: 180px;
+		height: 240px;
+	}
 }
